@@ -61,7 +61,7 @@ shift-manager/
 ### 1. Get the code
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/sandevik328/shift-manager.git
 cd shift-manager
 ```
 
