@@ -22,9 +22,13 @@ function calculateDurationMinutes(startTime, endTime) {
   return end + MINUTES_IN_DAY - start;
 }
 
-// Base earnings in ILS, rounded to agorot (2 decimals)
+// Base earnings in ILS, rounded to agorot (2 decimals).
+// We count in whole agorot (45.55 ILS -> 4555): a computer cannot store numbers
+// like 0.1 exactly, and with fractions 157.605 could be rounded down to 157.60.
 function calculateEarnings(durationMinutes, hourlyRate) {
-  return Math.round((durationMinutes * hourlyRate * 100) / 60) / 100;
+  const rateInAgorot = Math.round(hourlyRate * 100);
+  const earningsInAgorot = Math.round((durationMinutes * rateInAgorot) / 60);
+  return earningsInAgorot / 100;
 }
 
 module.exports = { calculateDurationMinutes, calculateEarnings };

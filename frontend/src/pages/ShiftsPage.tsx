@@ -11,6 +11,8 @@ import { getErrorMessages } from '../api/client'
 import { getCurrentMonth } from '../utils/format'
 import type { Shift, Stats } from '../types'
 
+const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/ // "2026-11"
+
 export default function ShiftsPage() {
   // "" means "all months"
   const [month, setMonth] = useState(getCurrentMonth())
@@ -29,6 +31,12 @@ export default function ShiftsPage() {
 
   // Load the list and the statistics whenever the month or the reload counter changes
   useEffect(() => {
+    // Some browsers have no month picker and show a plain text field instead.
+    // Wait until a complete month like "2026-11" is typed before asking the server.
+    if (month !== '' && !MONTH_PATTERN.test(month)) {
+      return
+    }
+
     let isCancelled = false
     const monthFilter = month || undefined
 
@@ -115,6 +123,7 @@ export default function ShiftsPage() {
           className="form-control"
           value={month}
           onChange={(event) => setMonth(event.target.value)}
+          placeholder="YYYY-MM"
         />
         {month !== '' && (
           <button type="button" className="btn btn-outline-secondary" onClick={() => setMonth('')}>

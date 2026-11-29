@@ -94,7 +94,7 @@ async function login(req, res, next) {
 async function getCurrentUser(req, res, next) {
   try {
     const [users] = await pool.execute(
-      'SELECT id, name, email, created_at FROM users WHERE id = ?',
+      'SELECT id, name, email, created_at AS createdAt FROM users WHERE id = ?',
       [req.user.id]
     );
     if (users.length === 0) {

@@ -133,6 +133,10 @@ body {
   background: var(--sm-primary-soft);
 }
 
+.navbar-user {
+  max-width: 14rem;
+}
+
 /* ---------- Statistics cards ---------- */
 
 .stat-card {
@@ -166,10 +170,16 @@ body {
   letter-spacing: 0.04em;
 }
 
+/* min-width: 0 lets the text part of the card shrink instead of pushing out of the card */
+.stat-card > div {
+  min-width: 0;
+}
+
 .stat-value {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.2;
+  overflow-wrap: anywhere; /* a very big number wraps instead of overflowing */
 }
 
 /* ---------- Shifts page ---------- */

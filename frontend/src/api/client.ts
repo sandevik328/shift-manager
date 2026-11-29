@@ -1,6 +1,6 @@
 // One place that talks to the backend. All other files call apiRequest().
 
-const TOKEN_KEY = 'shift_manager_token'
+export const TOKEN_KEY = 'shift_manager_token'
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY)

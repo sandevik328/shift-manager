@@ -14,6 +14,9 @@ export function calculateDurationMinutes(startTime: string, endTime: string): nu
   return end > start ? end - start : end + 24 * 60 - start
 }
 
+// Counted in whole agorot, exactly like the backend (see the comment there)
 export function calculateEarnings(durationMinutes: number, hourlyRate: number): number {
-  return Math.round((durationMinutes * hourlyRate * 100) / 60) / 100
+  const rateInAgorot = Math.round(hourlyRate * 100)
+  const earningsInAgorot = Math.round((durationMinutes * rateInAgorot) / 60)
+  return earningsInAgorot / 100
 }

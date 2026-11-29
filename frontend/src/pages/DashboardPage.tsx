@@ -37,7 +37,8 @@ export default function DashboardPage() {
   return (
     <>
       <div className="mb-4">
-        <h1 className="h3 fw-bold mb-1">Hello, {user?.name}</h1>
+        {/* text-break: a very long name without spaces wraps instead of breaking the layout */}
+        <h1 className="h3 fw-bold mb-1 text-break">Hello, {user?.name}</h1>
         <p className="text-secondary mb-0">Here is an overview of your work.</p>
       </div>
 

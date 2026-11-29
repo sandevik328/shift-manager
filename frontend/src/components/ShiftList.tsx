@@ -1,5 +1,6 @@
-// Shows the shifts: cards on phones, a table on larger screens.
-// Bootstrap classes d-md-none / d-none d-md-block decide which one is visible.
+// Shows the shifts: cards on phones and tablets, a table on computers (992px and wider).
+// Bootstrap classes d-lg-none / d-none d-lg-block decide which one is visible.
+// (On a tablet the table is too wide and the Edit/Delete buttons would be cut off.)
 
 import { formatCurrency, formatDate, formatDuration } from '../utils/format'
 import type { Shift } from '../types'
@@ -18,8 +19,8 @@ function NightBadge({ shift }: { shift: Shift }) {
 export default function ShiftList({ shifts, onEdit, onDelete }: ShiftListProps) {
   return (
     <>
-      {/* Phones: one card per shift */}
-      <div className="d-md-none">
+      {/* Phones and tablets: one card per shift */}
+      <div className="d-lg-none">
         {shifts.map((shift) => (
           <div className="shift-item" key={shift.id}>
             <div className="d-flex justify-content-between align-items-start gap-3">
@@ -49,8 +50,8 @@ export default function ShiftList({ shifts, onEdit, onDelete }: ShiftListProps) 
         ))}
       </div>
 
-      {/* Computers and tablets: a table */}
-      <div className="table-card d-none d-md-block">
+      {/* Computers: a table */}
+      <div className="table-card d-none d-lg-block">
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">
             <thead>

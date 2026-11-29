@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { AuthContext } from './auth-context'
 import { fetchCurrentUser, loginUser, registerUser } from '../api/auth'
-import { ApiError, getToken, removeToken, saveToken } from '../api/client'
+import { ApiError, TOKEN_KEY, getToken, removeToken, saveToken } from '../api/client'
 import type { User } from '../types'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -43,6 +43,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handleExpired = () => setUser(null)
     window.addEventListener('auth-expired', handleExpired)
     return () => window.removeEventListener('auth-expired', handleExpired)
+  }, [])
+
+  // Another browser tab logged in or out (the saved token changed there).
+  // Reload this tab too, otherwise it would show one user's name with another user's data.
+  useEffect(() => {
+    function handleStorage(event: StorageEvent) {
+      if (event.key === TOKEN_KEY || event.key === null) {
+        window.location.reload()
+      }
+    }
+    window.addEventListener('storage', handleStorage)
+    return () => window.removeEventListener('storage', handleStorage)
   }, [])
 
   async function login(email: string, password: string) {

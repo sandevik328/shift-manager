@@ -46,7 +46,10 @@ export default function Navbar() {
           </ul>
 
           <div className="d-flex flex-column flex-md-row align-items-md-center gap-2 py-2 py-md-0">
-            <span className="text-secondary small">{user?.name}</span>
+            {/* A long name is cut with "..." so the Log out button always stays visible */}
+            <span className="text-secondary small text-truncate navbar-user" title={user?.name}>
+              {user?.name}
+            </span>
             <button type="button" className="btn btn-outline-secondary btn-sm" onClick={logout}>
               Log out
             </button>

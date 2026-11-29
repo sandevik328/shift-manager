@@ -52,7 +52,7 @@ shift-manager/
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 20.19 or newer (or 22.12+), which includes npm
+- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (required by Vite), which includes npm
 - [MySQL](https://dev.mysql.com/downloads/) 8.0 or newer
 - Git
 
@@ -110,7 +110,8 @@ Copy-Item .env.example .env
 Open `backend/.env` and set:
 
 - `DB_PASSWORD` - the password you chose for `shift_user` in step 2
-- `JWT_SECRET` - a long random string. You can generate one with:
+- `JWT_SECRET` - a random string of at least 32 characters (the server refuses to start with a
+  shorter one or with the example value). You can generate one with:
 
   ```bash
   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -150,7 +151,7 @@ The Vite dev server forwards every request that starts with `/api` to the backen
 | `DB_USER` | MySQL user of the application | `shift_user` |
 | `DB_PASSWORD` | password of that user | |
 | `DB_NAME` | database name | `shift_manager` |
-| `JWT_SECRET` | secret that signs the login tokens | long random string |
+| `JWT_SECRET` | secret that signs the login tokens | random string, 32+ characters |
 | `JWT_EXPIRES_IN` | how long a login lasts | `7d` |
 | `CLIENT_URL` | address of the frontend (CORS) | `http://localhost:5173` |
 
@@ -196,7 +197,9 @@ Status codes: `200` / `201` success, `400` invalid data (with a list of messages
 
 - **Night shifts.** The date is the day the shift starts. If the end time is earlier than the start time,
   the shift ends on the next day. The duration is calculated in whole minutes
-  (`backend/utils/shiftCalculator.js`), and earnings = minutes / 60 x hourly rate, rounded to agorot.
+  (`backend/utils/shiftCalculator.js`), and earnings = minutes / 60 x hourly rate, rounded to agorot
+  (half an agora rounds up). The calculation uses whole agorot instead of fractions of a shekel,
+  because computers cannot store numbers like 0.1 exactly and would sometimes lose one agora.
 - **The server decides.** Duration and earnings are always calculated and saved by the backend; values sent by
   the browser are ignored. The form shows a live preview only for convenience.
 - **Access rights.** The user id is taken from the verified token, never from the request. Every shift query
@@ -209,6 +212,8 @@ Status codes: `200` / `201` success, `400` invalid data (with a list of messages
 - Passwords longer than bcrypt's 72-byte limit are rejected instead of being silently cut
 - All SQL queries are parameterised (`?` placeholders), which prevents SQL injection
 - JWT tokens are signed with `HS256`; a token of a deleted user stops working immediately
+- The server does not start with a weak or example `JWT_SECRET`
+- The `X-Powered-By` header is switched off, and errors never show stack traces to the client
 - The login message is the same for a wrong email and a wrong password
 - Input is validated on the server (dates, times, rates, month, ids) and in the browser forms
 - The database user has only `SELECT`, `INSERT`, `UPDATE`, `DELETE` rights on one database
@@ -231,11 +236,19 @@ npm run lint
 |---|---|
 | `Cannot connect to MySQL` when the backend starts | The MySQL service is running; `DB_PASSWORD` in `backend/.env` matches the password in `create_db_user.sql`; the SQL files were executed |
 | `Missing settings in backend/.env` | You created `.env` from `.env.example` and filled in every line |
+| `JWT_SECRET in backend/.env is too weak` | Generate a new secret with the command from step 3 and put it into `.env` |
+| `Cannot start the server on port 5000` | Another program (or a second copy of the backend) uses the port; close it or change `PORT` in `.env` (and the proxy in `frontend/vite.config.ts`) |
 | The page says "The server is not available right now" | The backend terminal is running (`npm run dev` in `backend/`) |
-| `EADDRINUSE` on port 5000 or 5173 | Another program uses the port; close it or change `PORT` in `.env` (and the proxy in `vite.config.ts`) |
 
 ## Known limitations
 
-This is a study project, so some things were left out on purpose: overlapping shifts are not detected,
-there is no limit on login attempts, no email confirmation or password reset, and only the base
-(hourly) earnings are calculated, without overtime or night premiums.
+This is a study project, so some things were left out on purpose:
+
+- overlapping shifts are not detected, and one shift can last at most 23 h 59 min;
+- the duration is wall-clock time, so a night shift during a daylight-saving change is off by one hour;
+- only the base (hourly) earnings are calculated, without overtime or night premiums;
+- there is no limit on login attempts, no email confirmation and no password reset;
+- the login token is kept in the browser's `localStorage` (simple, but readable by scripts on the page);
+- the shift list has no pagination;
+- browsers without a month picker (for example some desktop versions of Firefox and Safari) show the
+  month filter as a text field: type the month as `YYYY-MM`, e.g. `2026-11`.
