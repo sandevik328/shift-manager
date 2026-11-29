@@ -1,0 +1,252 @@
+/* Our own styles. They sit on top of Bootstrap 5. */
+
+:root {
+  --sm-primary: #4f46e5;
+  --sm-primary-dark: #4338ca;
+  --sm-primary-soft: #eef2ff;
+  --sm-bg: #f6f7fb;
+  --sm-text: #1f2937;
+  --sm-muted: #6b7280;
+  --sm-border: #e5e7eb;
+  --sm-radius: 16px;
+  --sm-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
+
+  /* Tell Bootstrap to use our main colour */
+  --bs-primary: var(--sm-primary);
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color: var(--sm-primary);
+  --bs-link-color-rgb: 79, 70, 229;
+  --bs-link-hover-color: var(--sm-primary-dark);
+  --bs-link-hover-color-rgb: 67, 56, 202;
+  --bs-body-color: var(--sm-text);
+  --bs-body-bg: var(--sm-bg);
+  --bs-border-radius: 10px;
+  --bs-focus-ring-color: rgba(79, 70, 229, 0.25);
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Buttons and form fields ---------- */
+
+.btn-primary {
+  --bs-btn-bg: var(--sm-primary);
+  --bs-btn-border-color: var(--sm-primary);
+  --bs-btn-hover-bg: var(--sm-primary-dark);
+  --bs-btn-hover-border-color: var(--sm-primary-dark);
+  --bs-btn-active-bg: var(--sm-primary-dark);
+  --bs-btn-active-border-color: var(--sm-primary-dark);
+  --bs-btn-disabled-bg: var(--sm-primary);
+  --bs-btn-disabled-border-color: var(--sm-primary);
+  --bs-btn-focus-shadow-rgb: 79, 70, 229;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+}
+
+.form-control {
+  padding: 0.6rem 0.85rem;
+  border-color: var(--sm-border);
+}
+
+.form-control:focus {
+  border-color: var(--sm-primary);
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* ---------- Brand mark (the small logo square) ---------- */
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sm-primary);
+  color: #fff;
+}
+
+.brand-mark-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+/* ---------- Login and register pages ---------- */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #f6f7fb 55%, #fdf2f8 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--sm-shadow);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.5rem;
+  }
+}
+
+/* ---------- Navigation bar ---------- */
+
+.app-navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--sm-border);
+}
+
+.app-navbar .navbar-brand {
+  font-weight: 700;
+  color: var(--sm-text);
+}
+
+.app-navbar .nav-link {
+  color: var(--sm-muted);
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+}
+
+.app-navbar .nav-link:hover {
+  color: var(--sm-text);
+}
+
+.app-navbar .nav-link.active {
+  color: var(--sm-primary);
+  background: var(--sm-primary-soft);
+}
+
+/* ---------- Statistics cards ---------- */
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius);
+  box-shadow: var(--sm-shadow);
+}
+
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--sm-primary-soft);
+  color: var(--sm-primary);
+}
+
+.stat-label {
+  color: var(--sm-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- Shifts page ---------- */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filter-bar .form-control {
+  width: auto;
+}
+
+.table-card {
+  background: #fff;
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius);
+  box-shadow: var(--sm-shadow);
+  overflow: hidden;
+}
+
+.table-card .table {
+  --bs-table-bg: transparent;
+}
+
+.table-card thead th {
+  background: #f9fafb;
+  color: var(--sm-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--sm-border);
+}
+
+.table-card tbody td {
+  padding: 0.9rem 1rem;
+}
+
+.shift-item {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--sm-border);
+  border-radius: var(--sm-radius);
+  box-shadow: var(--sm-shadow);
+}
+
+.badge-night {
+  background: var(--sm-primary-soft);
+  color: var(--sm-primary);
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--sm-muted);
+  background: #fff;
+  border: 1px dashed var(--sm-border);
+  border-radius: var(--sm-radius);
+}
+
+/* ---------- Shift form ---------- */
+
+.shift-preview {
+  padding: 0.75rem 1rem;
+  background: var(--sm-primary-soft);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: var(--sm-radius);
+  box-shadow: 0 20px 50px rgba(16, 24, 40, 0.2);
+}

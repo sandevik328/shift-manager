@@ -1,0 +1,19 @@
+// Used ONLY for the live preview in the shift form.
+// The real duration and earnings are always calculated and saved by the backend
+// (backend/utils/shiftCalculator.js), so both files use the same rules.
+
+function timeToMinutes(time: string): number {
+  const [hours, minutes] = time.split(':').map(Number)
+  return hours * 60 + minutes
+}
+
+// If the end time is earlier than the start time, the shift ends the next day
+export function calculateDurationMinutes(startTime: string, endTime: string): number {
+  const start = timeToMinutes(startTime)
+  const end = timeToMinutes(endTime)
+  return end > start ? end - start : end + 24 * 60 - start
+}
+
+export function calculateEarnings(durationMinutes: number, hourlyRate: number): number {
+  return Math.round((durationMinutes * hourlyRate * 100) / 60) / 100
+}
