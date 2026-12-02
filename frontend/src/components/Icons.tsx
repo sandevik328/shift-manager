@@ -1,5 +1,3 @@
-// Small inline SVG icons. They take their colour from the surrounding text colour.
-
 import type { ReactNode } from 'react'
 
 interface IconProps {

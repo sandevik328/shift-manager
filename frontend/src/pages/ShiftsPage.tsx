@@ -1,5 +1,3 @@
-// Shift history: add, edit and delete shifts, filtered by month.
-
 import { useEffect, useState } from 'react'
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal'
 import ErrorAlert from '../components/ErrorAlert'
@@ -11,28 +9,22 @@ import { getErrorMessages } from '../api/client'
 import { getCurrentMonth } from '../utils/format'
 import type { Shift, Stats } from '../types'
 
-const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/ // "2026-11"
+const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
 
 export default function ShiftsPage() {
-  // "" means "all months"
   const [month, setMonth] = useState(getCurrentMonth())
   const [shifts, setShifts] = useState<Shift[] | null>(null)
   const [stats, setStats] = useState<Stats | null>(null)
   const [errors, setErrors] = useState<string[]>([])
   const [notice, setNotice] = useState('')
 
-  // Which pop-up is open
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [shiftToEdit, setShiftToEdit] = useState<Shift | null>(null)
   const [shiftToDelete, setShiftToDelete] = useState<Shift | null>(null)
 
-  // Changing this number makes the list load again
   const [reloadCounter, setReloadCounter] = useState(0)
 
-  // Load the list and the statistics whenever the month or the reload counter changes
   useEffect(() => {
-    // Some browsers have no month picker and show a plain text field instead.
-    // Wait until a complete month like "2026-11" is typed before asking the server.
     if (month !== '' && !MONTH_PATTERN.test(month)) {
       return
     }
@@ -81,8 +73,6 @@ export default function ShiftsPage() {
     setNotice(shiftToEdit ? 'Shift updated.' : 'Shift added.')
     setIsFormOpen(false)
 
-    // If the shift belongs to another month, switch the filter to that month
-    // so the user can see it right away. Otherwise just reload the list.
     const savedMonth = savedShift.shiftDate.slice(0, 7)
     if (month !== '' && savedMonth !== month) {
       setMonth(savedMonth)
@@ -97,7 +87,6 @@ export default function ShiftsPage() {
     reload()
   }
 
-  // Suggest the rate of the latest shift when adding a new one
   const defaultRate = shifts && shifts.length > 0 ? String(shifts[0].hourlyRate) : ''
 
   return (
@@ -112,7 +101,6 @@ export default function ShiftsPage() {
         </button>
       </div>
 
-      {/* Month filter */}
       <div className="filter-bar mb-4">
         <label htmlFor="monthFilter" className="form-label mb-0">
           Month
@@ -160,7 +148,6 @@ export default function ShiftsPage() {
         <ShiftList shifts={shifts} onEdit={openEditForm} onDelete={openDeleteConfirm} />
       )}
 
-      {/* Pop-ups exist only while they are open */}
       {isFormOpen && (
         <ShiftFormModal
           shift={shiftToEdit}

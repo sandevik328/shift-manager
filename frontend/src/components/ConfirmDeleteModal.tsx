@@ -1,5 +1,3 @@
-// Asks "Are you sure?" before a shift is deleted for good.
-
 import { useState } from 'react'
 import Modal from './Modal'
 import ErrorAlert from './ErrorAlert'

@@ -1,5 +1,3 @@
-/* Our own styles. They sit on top of Bootstrap 5. */
-
 :root {
   --sm-primary: #4f46e5;
   --sm-primary-dark: #4338ca;
@@ -11,7 +9,6 @@
   --sm-radius: 16px;
   --sm-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
 
-  /* Tell Bootstrap to use our main colour */
   --bs-primary: var(--sm-primary);
   --bs-primary-rgb: 79, 70, 229;
   --bs-link-color: var(--sm-primary);
@@ -28,8 +25,6 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
-/* ---------- Buttons and form fields ---------- */
 
 .btn-primary {
   --bs-btn-bg: var(--sm-primary);
@@ -60,8 +55,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* ---------- Brand mark (the small logo square) ---------- */
-
 .brand-mark {
   display: inline-flex;
   align-items: center;
@@ -78,8 +71,6 @@ body {
   height: 56px;
   border-radius: 16px;
 }
-
-/* ---------- Login and register pages ---------- */
 
 .auth-page {
   min-height: 100vh;
@@ -104,8 +95,6 @@ body {
     padding: 1.5rem;
   }
 }
-
-/* ---------- Navigation bar ---------- */
 
 .app-navbar {
   background: #fff;
@@ -136,8 +125,6 @@ body {
 .navbar-user {
   max-width: 14rem;
 }
-
-/* ---------- Statistics cards ---------- */
 
 .stat-card {
   display: flex;
@@ -170,7 +157,6 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* min-width: 0 lets the text part of the card shrink instead of pushing out of the card */
 .stat-card > div {
   min-width: 0;
 }
@@ -179,10 +165,8 @@ body {
   font-size: 1.6rem;
   font-weight: 700;
   line-height: 1.2;
-  overflow-wrap: anywhere; /* a very big number wraps instead of overflowing */
+  overflow-wrap: anywhere;
 }
-
-/* ---------- Shifts page ---------- */
 
 .filter-bar {
   display: flex;
@@ -245,8 +229,6 @@ body {
   border: 1px dashed var(--sm-border);
   border-radius: var(--sm-radius);
 }
-
-/* ---------- Shift form ---------- */
 
 .shift-preview {
   padding: 0.75rem 1rem;

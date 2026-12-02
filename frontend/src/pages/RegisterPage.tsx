@@ -20,7 +20,6 @@ export default function RegisterPage() {
     event.preventDefault()
     setErrors([])
 
-    // Checked here because the server never sees the "confirm" field
     if (password !== confirmPassword) {
       setErrors(['Passwords do not match.'])
       return

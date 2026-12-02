@@ -7,10 +7,8 @@ import type { User } from '../types'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
-  // If a token is saved in the browser, we must check it before showing any page
   const [isLoading, setIsLoading] = useState<boolean>(getToken() !== null)
 
-  // On startup: if there is a saved token, ask the backend who we are
   useEffect(() => {
     if (getToken() === null) {
       return
@@ -22,9 +20,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!isCancelled) setUser(data.user)
       })
       .catch((error) => {
-        // An expired token (401) is already removed by the API client.
-        // A token of a user that no longer exists (404) is removed here.
-        // For other errors (for example the server is off) we simply show the login page.
         if (error instanceof ApiError && error.status === 404) {
           removeToken()
         }
@@ -38,15 +33,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // The API client announces "auth-expired" when the server rejects our token
   useEffect(() => {
     const handleExpired = () => setUser(null)
     window.addEventListener('auth-expired', handleExpired)
     return () => window.removeEventListener('auth-expired', handleExpired)
   }, [])
 
-  // Another browser tab logged in or out (the saved token changed there).
-  // Reload this tab too, otherwise it would show one user's name with another user's data.
   useEffect(() => {
     function handleStorage(event: StorageEvent) {
       if (event.key === TOKEN_KEY || event.key === null) {

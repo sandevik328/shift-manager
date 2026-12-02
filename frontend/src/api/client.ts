@@ -1,5 +1,3 @@
-// One place that talks to the backend. All other files call apiRequest().
-
 export const TOKEN_KEY = 'shift_manager_token'
 
 export function getToken(): string | null {
@@ -14,7 +12,6 @@ export function removeToken(): void {
   localStorage.removeItem(TOKEN_KEY)
 }
 
-// An error that carries the HTTP status and the list of messages from the server
 export class ApiError extends Error {
   status: number
   details: string[]
@@ -37,7 +34,6 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     headers['Content-Type'] = 'application/json'
   }
 
-  // Send the login token with every request (if we have one)
   const token = getToken()
   if (token) {
     headers.Authorization = `Bearer ${token}`
@@ -57,13 +53,10 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   const data = await response.json().catch(() => null)
 
   if (!response.ok) {
-    // The token is no longer valid (expired): forget it and tell the app to log out
     if (response.status === 401 && token) {
       removeToken()
       window.dispatchEvent(new Event('auth-expired'))
     }
-    // An answer without our JSON usually means the backend is switched off
-    // (the Vite proxy then replies with a plain 5xx error).
     const fallbackMessage =
       response.status >= 500
         ? 'The server is not available right now. Please try again later.'
@@ -74,7 +67,6 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   return data as T
 }
 
-// Turns any error into a list of messages that we can show to the user
 export function getErrorMessages(error: unknown): string[] {
   if (error instanceof ApiError) {
     return error.details.length > 0 ? error.details : [error.message]

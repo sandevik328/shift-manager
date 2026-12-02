@@ -1,7 +1,6 @@
 import { apiRequest } from './client'
 import type { Shift, ShiftInput, Stats } from '../types'
 
-// month is optional, format "2026-11". Without it we get everything.
 function monthQuery(month?: string): string {
   return month ? `?month=${month}` : ''
 }

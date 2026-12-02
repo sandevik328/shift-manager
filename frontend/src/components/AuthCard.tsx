@@ -1,13 +1,11 @@
-// The white card in the middle of the screen used by the login and register pages.
-
 import type { ReactNode } from 'react'
 import { LogoIcon } from './Icons'
 
 interface AuthCardProps {
   title: string
   subtitle: string
-  children: ReactNode // the form
-  footer: ReactNode // the link to the other page
+  children: ReactNode
+  footer: ReactNode
 }
 
 export default function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {

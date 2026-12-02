@@ -9,20 +9,18 @@ import { useAuth } from '../context/auth-context'
 export default function LoginPage() {
   const { login } = useAuth()
 
-  // Each form field is "controlled": React state always holds its current value
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState<string[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault() // do not reload the page
+    event.preventDefault()
     setErrors([])
     setIsSubmitting(true)
 
     try {
       await login(email, password)
-      // On success the user is set and the route guard opens the dashboard
     } catch (error) {
       setErrors(getErrorMessages(error))
     } finally {

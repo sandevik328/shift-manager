@@ -1,7 +1,3 @@
-// Shows the shifts: cards on phones and tablets, a table on computers (992px and wider).
-// Bootstrap classes d-lg-none / d-none d-lg-block decide which one is visible.
-// (On a tablet the table is too wide and the Edit/Delete buttons would be cut off.)
-
 import { formatCurrency, formatDate, formatDuration } from '../utils/format'
 import type { Shift } from '../types'
 
@@ -11,7 +7,6 @@ interface ShiftListProps {
   onDelete: (shift: Shift) => void
 }
 
-// The small "+1 day" label for night shifts
 function NightBadge({ shift }: { shift: Shift }) {
   return shift.endsNextDay ? <span className="badge badge-night ms-2">+1 day</span> : null
 }
@@ -19,7 +14,6 @@ function NightBadge({ shift }: { shift: Shift }) {
 export default function ShiftList({ shifts, onEdit, onDelete }: ShiftListProps) {
   return (
     <>
-      {/* Phones and tablets: one card per shift */}
       <div className="d-lg-none">
         {shifts.map((shift) => (
           <div className="shift-item" key={shift.id}>
@@ -50,7 +44,6 @@ export default function ShiftList({ shifts, onEdit, onDelete }: ShiftListProps) 
         ))}
       </div>
 
-      {/* Computers: a table */}
       <div className="table-card d-none d-lg-block">
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">

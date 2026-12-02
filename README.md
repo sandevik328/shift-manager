@@ -166,5 +166,3 @@ This is a study project, so some things are not included:
 - Daylight saving time changes are not taken into account.
 - There is no password reset, no email confirmation and no limit on login attempts.
 - The shift list has no pages: all shifts of the chosen month are shown at once.
-
-A manual test checklist is in [docs/TESTING.md](docs/TESTING.md).

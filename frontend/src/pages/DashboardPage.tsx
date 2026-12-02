@@ -14,7 +14,6 @@ export default function DashboardPage() {
   const [allTimeStats, setAllTimeStats] = useState<Stats | null>(null)
   const [errors, setErrors] = useState<string[]>([])
 
-  // Runs once, when the page opens: load both sets of statistics
   useEffect(() => {
     let isCancelled = false
 
@@ -28,7 +27,6 @@ export default function DashboardPage() {
         if (!isCancelled) setErrors(getErrorMessages(error))
       })
 
-    // Cleanup: ignore the answer if the user already left the page
     return () => {
       isCancelled = true
     }
@@ -37,7 +35,6 @@ export default function DashboardPage() {
   return (
     <>
       <div className="mb-4">
-        {/* text-break: a very long name without spaces wraps instead of breaking the layout */}
         <h1 className="h3 fw-bold mb-1 text-break">Hello, {user?.name}</h1>
         <p className="text-secondary mb-0">Here is an overview of your work.</p>
       </div>

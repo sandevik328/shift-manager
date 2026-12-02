@@ -1,13 +1,9 @@
-// Registration, login and "who am I" logic.
-// All SQL uses "?" placeholders: the values are sent separately from the query,
-// so a user cannot inject their own SQL (SQL injection protection).
-
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
 const { validateRegistration, validateLogin } = require('../utils/validators');
 
-const SALT_ROUNDS = 10; // how much work bcrypt does; higher = slower to crack
+const SALT_ROUNDS = 10;
 
 function createToken(userId) {
   return jwt.sign({ userId }, process.env.JWT_SECRET, {
@@ -15,7 +11,6 @@ function createToken(userId) {
   });
 }
 
-// POST /api/auth/register
 async function register(req, res, next) {
   try {
     const body = req.body || {};
@@ -32,7 +27,6 @@ async function register(req, res, next) {
       return res.status(409).json({ message: 'This email is already registered.' });
     }
 
-    // We store only the hash, never the real password
     const passwordHash = await bcrypt.hash(body.password, SALT_ROUNDS);
 
     const [result] = await pool.execute(
@@ -45,7 +39,6 @@ async function register(req, res, next) {
       user: { id: result.insertId, name, email },
     });
   } catch (error) {
-    // Two registrations with the same email at the same moment
     if (error.code === 'ER_DUP_ENTRY') {
       return res.status(409).json({ message: 'This email is already registered.' });
     }
@@ -53,7 +46,6 @@ async function register(req, res, next) {
   }
 }
 
-// POST /api/auth/login
 async function login(req, res, next) {
   try {
     const body = req.body || {};
@@ -68,8 +60,6 @@ async function login(req, res, next) {
       [email]
     );
 
-    // Same message for "no such email" and "wrong password",
-    // so nobody can discover which emails are registered.
     const invalidMessage = { message: 'Invalid email or password.' };
     if (users.length === 0) {
       return res.status(401).json(invalidMessage);
@@ -90,7 +80,6 @@ async function login(req, res, next) {
   }
 }
 
-// GET /api/auth/me  (requires a valid token)
 async function getCurrentUser(req, res, next) {
   try {
     const [users] = await pool.execute(

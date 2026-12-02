@@ -1,5 +1,3 @@
-// Red box with one or more error messages. Shows nothing when the list is empty.
-
 export default function ErrorAlert({ messages }: { messages: string[] }) {
   if (messages.length === 0) {
     return null

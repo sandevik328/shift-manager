@@ -1,5 +1,3 @@
-// The frame around every page for logged-in users: navigation bar on top, page below.
-
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar'
 

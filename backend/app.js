@@ -1,5 +1,3 @@
-// Builds the Express application: middleware and routes.
-
 const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
@@ -8,10 +6,10 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
-app.disable('x-powered-by'); // do not tell everybody which framework we use
+app.disable('x-powered-by');
 
-app.use(cors({ origin: process.env.CLIENT_URL })); // allow only our frontend to call the API
-app.use(express.json({ limit: '10kb' }));          // read JSON request bodies
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json({ limit: '10kb' }));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

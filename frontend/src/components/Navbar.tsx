@@ -5,7 +5,6 @@ import { LogoIcon } from './Icons'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
-  // On phones the menu is hidden behind a button; this state remembers if it is open
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = () => setIsMenuOpen(false)
@@ -46,7 +45,6 @@ export default function Navbar() {
           </ul>
 
           <div className="d-flex flex-column flex-md-row align-items-md-center gap-2 py-2 py-md-0">
-            {/* A long name is cut with "..." so the Log out button always stays visible */}
             <span className="text-secondary small text-truncate navbar-user" title={user?.name}>
               {user?.name}
             </span>

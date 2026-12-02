@@ -1,5 +1,3 @@
-// The form for adding a new shift or editing an existing one.
-
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import Modal from './Modal'
@@ -11,8 +9,8 @@ import { formatCurrency, formatDuration, getToday } from '../utils/format'
 import type { Shift } from '../types'
 
 interface ShiftFormModalProps {
-  shift: Shift | null // null = we are adding a new shift
-  defaultRate: string // suggested hourly rate for a new shift
+  shift: Shift | null
+  defaultRate: string
   onClose: () => void
   onSaved: (savedShift: Shift) => void
 }
@@ -20,7 +18,6 @@ interface ShiftFormModalProps {
 export default function ShiftFormModal({ shift, defaultRate, onClose, onSaved }: ShiftFormModalProps) {
   const isEditing = shift !== null
 
-  // Start with the values of the shift being edited, or with sensible defaults
   const [shiftDate, setShiftDate] = useState(shift?.shiftDate ?? getToday())
   const [startTime, setStartTime] = useState(shift?.startTime ?? '09:00')
   const [endTime, setEndTime] = useState(shift?.endTime ?? '17:00')
@@ -28,7 +25,6 @@ export default function ShiftFormModal({ shift, defaultRate, onClose, onSaved }:
   const [errors, setErrors] = useState<string[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Live preview, recalculated on every render
   const rate = Number(hourlyRate)
   const canPreview = startTime !== '' && endTime !== '' && startTime !== endTime && rate > 0
   const previewMinutes = canPreview ? calculateDurationMinutes(startTime, endTime) : 0
@@ -123,7 +119,6 @@ export default function ShiftFormModal({ shift, defaultRate, onClose, onSaved }:
             </div>
           </div>
 
-          {/* Preview box */}
           <div className="shift-preview">
             {canPreview ? (
               <>

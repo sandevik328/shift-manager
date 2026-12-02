@@ -1,5 +1,3 @@
-// "Guards" decide which pages a visitor may open.
-
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 
@@ -13,7 +11,6 @@ function LoadingScreen() {
   )
 }
 
-// Pages for logged-in users only. Others are sent to the login page.
 export function ProtectedRoute() {
   const { user, isLoading } = useAuth()
 
@@ -22,7 +19,6 @@ export function ProtectedRoute() {
   return <Outlet />
 }
 
-// Login and register pages. Already logged-in users are sent to the dashboard.
 export function GuestRoute() {
   const { user, isLoading } = useAuth()
 

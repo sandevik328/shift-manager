@@ -1,5 +1,3 @@
-// One statistics card: icon, small label and a big value.
-
 import type { ReactNode } from 'react'
 
 interface StatCardProps {

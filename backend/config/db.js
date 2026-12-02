@@ -1,7 +1,3 @@
-// Connection to MySQL.
-// A "pool" keeps several open connections and reuses them, which is faster
-// than opening a new connection for every request.
-
 const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
@@ -12,7 +8,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-  dateStrings: true, // return DATE/TIME columns as plain strings like "2026-11-29"
+  dateStrings: true,
 });
 
 module.exports = pool;

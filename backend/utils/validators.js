@@ -1,6 +1,3 @@
-// Functions that check the data sent by the user.
-// Each function returns a list of error messages (an empty list means "all good").
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_PASSWORD_BYTES = 72;
 
@@ -16,8 +13,6 @@ function validateRegistration(body = {}) {
     errors.push('Please enter a valid email address.');
   }
 
-  // bcrypt only reads the first 72 BYTES of a password and silently ignores the rest.
-  // Letters like Hebrew or Cyrillic take 2 bytes each, so we count bytes, not characters.
   if (
     typeof password !== 'string' ||
     password.length < 8 ||
@@ -47,7 +42,6 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 
-// "2026-02-30" looks fine but is not a real date, so we check it properly
 function isRealDate(value) {
   if (typeof value !== 'string' || !DATE_PATTERN.test(value)) {
     return false;
@@ -64,14 +58,10 @@ function isValidMonth(value) {
   return typeof value === 'string' && MONTH_PATTERN.test(value);
 }
 
-// Returns { errors, data }:
-//   errors - list of messages (empty list means all good)
-//   data   - the same values, with hourlyRate converted to a number
 function validateShift(body = {}) {
   const { shiftDate, startTime, endTime } = body;
   const errors = [];
 
-  // A form sends numbers as text ("45.5"), so we accept both
   let hourlyRate = body.hourlyRate;
   if (typeof hourlyRate === 'string' && hourlyRate.trim() !== '') {
     hourlyRate = Number(hourlyRate);
@@ -93,7 +83,6 @@ function validateShift(body = {}) {
     errors.push('Start time and end time cannot be the same.');
   }
 
-  // At most 2 decimals, e.g. 45.50 is fine, 45.555 is not
   const hasTwoDecimalsAtMost =
     typeof hourlyRate === 'number' && Math.abs(hourlyRate * 100 - Math.round(hourlyRate * 100)) < 1e-6;
   if (
